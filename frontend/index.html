@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>SkillMatch</title></head>
+<body style="font-family:sans-serif;max-width:600px;margin:40px auto">
+  <h1>SkillMatch</h1>
+  <input type="file" id="file" accept=".pdf,.docx,.txt">
+  <button onclick="upload()">Find my skills</button>
+  <h3>Skills found:</h3>
+  <ul id="result"></ul>
+
+  <script>
+    async function upload() {
+      const file = document.getElementById("file").files[0];
+      if (!file) return alert("Choose a file first");
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("http://127.0.0.1:8000/parse", { method: "POST", body: form });
+      const data = await res.json();
+      document.getElementById("result").innerHTML =
+        data.skills.map(s => `<li>${s}</li>`).join("");
+    }
+  </script>
+</body>
+</html>
